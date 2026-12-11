@@ -1,25 +1,19 @@
-import { Link, Outlet } from 'react-router'
+import { Outlet, useLocation } from 'react-router'
+import { BarraMovil } from '../components/layout/BarraMovil.tsx'
+import { Footer } from '../components/layout/Footer.tsx'
+import { Header } from '../components/layout/Header.tsx'
 
 export function AppLayout() {
+  const { pathname } = useLocation()
+
   return (
-    <div className="min-h-svh bg-stone-50 text-stone-900">
-      <header className="border-b border-stone-200 bg-white">
-        <div className="mx-auto flex w-full max-w-3xl items-center justify-between px-6 py-4">
-          <Link to="/" className="text-lg font-semibold tracking-tight">
-            Encontraloose
-          </Link>
-          <nav aria-label="Principal">
-            <Link
-              to="/"
-              aria-current="page"
-              className="text-sm font-medium text-stone-700 underline-offset-4 hover:underline"
-            >
-              Inicio
-            </Link>
-          </nav>
-        </div>
-      </header>
-      <Outlet />
+    <div className="flex min-h-svh flex-col overflow-x-clip bg-fondo pb-[calc(4.25rem+env(safe-area-inset-bottom))] font-ui text-tinta md:pb-0">
+      <Header key={pathname} />
+      <div className="flex-1">
+        <Outlet />
+      </div>
+      <Footer />
+      <BarraMovil />
     </div>
   )
 }
